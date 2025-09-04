@@ -1,0 +1,125 @@
+@import url(https://fonts.googleapis.com/css?family=Open+Sans:700,400);
+
+$numberOfElements: 8; 
+$fontSize: 20px;
+
+.word_carousel_frame {
+  top: 50%;
+  // width: 500px;
+  border-radius: 2px;
+  color: #0f0f0f;
+	font-family: 'Open Sans', Helvetica, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+
+.word_carousel_carousel {
+	position: relative;
+	font-size: $fontSize;
+	line-height: $fontSize * 1.5;
+	height: $fontSize * 1.5;
+  display: block;
+}
+	.word_carousel_pre {
+		top: 0;
+		height: $fontSize * 1.5;
+	}
+
+	.word_carousel_change_outer {
+		top: 0;
+		height: $fontSize * 1.5;
+		overflow: hidden;
+		
+		.word_carousel_change_inner {
+			position: relative;
+			animation: rotate 16s ease-in-out infinite;
+		}
+		
+		.word_carousel_element {
+			display: block;
+		}
+		
+	}
+
+  @media screen and (max-width: 900px) {
+    .word_carousel_pre {
+      font-size: $fontSize*0.8;
+    }
+
+    .word_carousel_element{
+      font-size: $fontSize*0.62;
+    }
+
+    .word_carousel_element_smaller{
+      font-size: $fontSize*0.55;
+    }
+  }
+
+  @media screen and (min-width: 900px) {
+    .word_carousel_element {
+			font-weight: 700;
+		}
+
+  }
+
+	
+// }
+
+@keyframes rotate {
+  0%, 10% {
+    transform: translateY(0);
+  }
+  12.5%, 22.5% {
+    transform: translateY($fontSize * -1.5);
+  }
+  25%, 35% {
+    transform: translateY($fontSize * -3);
+  }
+  37.5%, 47.5% {
+    transform: translateY($fontSize * -4.5);
+  }
+  50%, 60% {
+    transform: translateY($fontSize * -6);
+  }
+  62.5%, 72.5% {
+    transform: translateY($fontSize * -7.5);
+  }
+  75%, 85% {
+    transform: translateY($fontSize * -9);
+  }
+  87.5%, 97.5% {
+    transform: translateY($fontSize * -10.5);
+  }
+  100% {
+    transform: translateY($fontSize * -12);
+  }
+}
+
+.word_carousel_carousel {
+  display: block;
+}
+
+
+/*
+
+
+.word_carousel_pre {
+  display: block;
+	width: 100%;  
+}
+
+
+.word_carousel_change_outer{
+    display: block;
+	width: 100%;  
+}
+.word_carousel_pre::after {
+  content: '';
+  display: block;
+}
+
+.word_carousel_element {
+  display: block;
+}*/
+

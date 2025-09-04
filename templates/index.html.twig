@@ -1,0 +1,129 @@
+{% extends "base.html.twig" %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('word-carousel.css') }}"/>
+{% endblock %}
+{% block body %}    
+    <div class="vh-100 d-flex align-items-center" id="presentation">
+        <div class="row w-100">
+            <div class="word_carousel_frame my-5 w-100" >
+                <div class="word_carousel_carousel">
+                    <div class="word_carousel_pre " >Des conseils à chaque stade de la vente : </div>
+                    <div class="word_carousel_change_outer" >
+                        <div class="word_carousel_change_inner">
+                            {% for acompagnement in acompagnements %}
+                                <div class="word_carousel_element 
+                                
+                                    {% if acompagnement|length > 40 %}
+                                        word_carousel_element_smaller
+                                    {% endif %}
+                                ">{{acompagnement}}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div> 
+            <div class="d-flex justify-content-around">
+                <div>
+                    <div class="d-flex justify-content-center" style="min-width: 220px">
+                        <img style="max-width: 150px" src="{{ asset('media/alexandre-duch.jpeg') }}" class="rounded-circle"/>
+                    </div>
+                    <div class="my-2 mb-1 d-flex display-6 justify-content-center" style="font-size: 30px">Alexandre DUCH</div>
+                    <div class="my-1 d-flex display-6 justify-content-center" style="font-size : 19px;">Avocat au barreau de Toulouse</div>
+                </div>
+                <div>
+                    <div class="d-flex justify-content-center" style="min-width: 220px">
+                        <img style="max-width: 150px" src="{{ asset('media/margaux-perez.jpeg') }}" class="rounded-circle"/>
+                    </div>
+                    <div class="my-2 mb-1 d-flex display-6 justify-content-center" style="font-size: 30px">Margaux PEREZ</div>
+                    <div class="my-1 d-flex display-6 justify-content-center" style="font-size : 19px;">Juriste d’affaires</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="vh-100 d-flex align-items-center"  id="contact">
+        <div class="row w-100">
+            <h2 class="mb-3">Contactez-nous</h2>
+            {{ form_start(form) }}
+            <form>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        {{ form_row(form.firstname, {'attr' : {'class' : 'form-control'}}) }}
+                    </div>
+                    <div class="col">
+                        {{ form_row(form.lastname, {'attr' : {'class' : 'form-control'}}) }}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        {{ form_row(form.email, {'attr' : {'class' : 'form-control'}}) }}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    {{ form_row(form.subject, {'attr' : {'class' : 'form-control'}}) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_row(form.message, {'attr' : {'class' : 'form-control'}}) }}
+                </div>
+                <div class="mb-3">
+                    <img class="d-inline" src="{{ asset('media/dix-plus-quinze.png') }}" style="max-height: 35px;">
+                    <span class="d-none">{{ form_label(form.unknow) }}</span>
+                    {{ form_widget(form.unknow, {'attr' : {'class' : 'form-control d-inline', 'style' : 'max-width : 50px;' }}) }}
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Envoyer</button>
+            </form>
+
+            
+                {{ form_widget(form) }}
+            {{ form_end(form) }}
+        </div>
+    </div>
+
+     <div class="vh-100 d-flex align-items-center"  id="estimation">
+        <div class="row">
+            <h2 class="my-3">Estimation des impôts : </h2>
+            <p class="text-muted mb-3">
+                Calculez le cout des droits d'enregistrement
+            </p>
+            <form class="d-flex justify-content-start my-5" >
+                <div class="w-50 p-0 m-0">
+                    <input type="number" id="cesion-price" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="form-control w-100" placeholder="Prix de cession"/>
+                </div>
+                <div class="p-0 mx-5">
+                    <span class="display-6"> Total : </span> <span class="display-6 mx-3" id="result-zone"> ... </span>€<br>
+                    Taxe départemental : <span class="display-6 mx-3" style="font-size: 20px;" id="result-taxe-dep-zone"> ... </span>€<br>
+                    Taxe communale : <span class="display-6 mx-3" style="font-size: 20px;" id="result-taxe-commune-zone"> ... </span>€<br>
+                    Droit budgetaire : <span class="display-6 mx-3" style="font-size: 20px;" id="result-droit-budgetaire-zone"> ... </span>€<br>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="vh-100 d-flex align-items-center"  id="faq">
+        <div class="row w-100">
+            <h2 class="my-3">FAQ : </h2>
+            <div class="accordion" id="accordionFaq">
+                {% for question in faq %}
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ loop.index }}" aria-expanded="false" aria-controls="collapse{{ loop.index }}">
+                                {{question[0]}}
+                            </button>
+                        </h3>
+                        <div id="collapse{{ loop.index }}" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                            <div class="accordion-body">
+                                {{question[1]| raw }}
+
+                                {# <strong>This is the third item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow. #}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <script src="{{ asset('cesion-price.js')}}">
+    </script>
+{% endblock %}

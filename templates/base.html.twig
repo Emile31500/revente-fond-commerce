@@ -2,16 +2,63 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+        {# <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>"> #}
+        <link rel="stylesheet" href="{{ asset('bootstrap-5.3.8/css/bootstrap.min.css') }}"/>
+        <script src="{{ asset('bootstrap-5.3.8/js/bootstrap.min.js') }}"> 
+        </script>
+        
         {% block stylesheets %}
         {% endblock %}
-
+ 
         {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+        {% endblock %} 
     </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+    <body class="p-0 m-0">
+        <div class="fixed-top">
+            <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                <div class="container-fluid container">
+                    <a class="navbar-brand" href="{{ path('app_home')}}">Cabinet Duch</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse mx-5" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_home')}}#presentation">Présentation</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_home')}}#contact">Contact</a>
+                            </li>
+                            <li class="nav-item">
+                                <a  class="nav-link" href="{{ path('app_home') }}#estimation">Droit d'enregistrement</a> 
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_home')}}#faq">FAQ</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_process')}}">Processus de revente</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            <div class="bg-body-tertiary py-2">
+                <footer class="container">
+                    <span class="text-muted">Une équipe spécialisée à Toulouse et Blagnac dans la vente de fonds de commerce.</span>
+                </footer>
+            </div>
+        </div>
+        <div class="container">
+            {% block body %}{% endblock %}
+        </div>
+    </body> 
+    <footer class="bg-secondary py-3 mt-4"> 
+        <ul class="nav justify-content-center border-bottom pb-3 mb-3"> 
+            <li class="nav-item"><a href="{{ path('app_mention_legal')}}" class="nav-link px-2 text-body-secondary">Mention légale</a></li> 
+        </ul> 
+        <p class="text-center text-body-secondary">
+            © 2025 Company, Inc
+        </p> 
+    </footer>
 </html>
