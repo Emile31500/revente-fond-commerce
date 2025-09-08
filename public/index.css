@@ -1,0 +1,27 @@
+.important-text{
+
+    font-size: 30px;
+}
+
+
+@media screen and (max-width: 900px) {
+
+    .sm-w-100 {
+
+        width: 100% !important;
+
+    }
+
+    .sm-mx-0 {
+        margin: 0px 0px 0px 0px !important;
+    }
+
+    .important-text {
+        font-size: 22px !important; 
+    }
+
+    .sm-flex-column {
+        display: flex;
+        flex-direction: column !important;
+    }
+}
